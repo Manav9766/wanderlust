@@ -37,7 +37,7 @@ app.use(
     origin: (origin, cb) => {
       if (!origin) return cb(null, true);
       if (allowedOrigins.includes(origin)) return cb(null, origin);
-      return cb(null, origin); // NEVER return false
+      return cb(null, false); // Do not grant CORS access to unlisted origins
     },
     credentials: true,
   })
