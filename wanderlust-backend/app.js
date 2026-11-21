@@ -138,7 +138,8 @@ app.all(/.*/, (req, res, next) => {
 // -------------------- ERROR HANDLER --------------------
 app.use((err, req, res, next) => {
   const status = err.statusCode || 500;
-  const message = err.message || "Something went wrong";
+  // Avoid exposing database errors, stack details, or other internals to clients.
+  const message = status >= 500 ? "Internal Server Error" : (err.message || "Something went wrong");
 
   if (req.originalUrl.startsWith("/api")) {
     return res.status(status).json({ message });
