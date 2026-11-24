@@ -140,7 +140,10 @@ app.use((err, req, res, next) => {
   // Let Express handle errors after a response has already started.
   if (res.headersSent) return next(err);
 
-  const status = err.statusCode || 500;
+  const candidateStatus = err.statusCode || err.status;
+  const status = Number.isInteger(candidateStatus) && candidateStatus >= 400 && candidateStatus <= 599
+    ? candidateStatus
+    : 500;
   // Avoid exposing database errors, stack details, or other internals to clients.
   const message = status >= 500 ? "Internal Server Error" : (err.message || "Something went wrong");
 
