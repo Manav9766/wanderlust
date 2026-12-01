@@ -1,0 +1,17 @@
+# Repository-wide local files
+# Keep development secrets and machine-specific configuration out of Git.
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies and logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
