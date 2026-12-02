@@ -65,7 +65,7 @@ The project is built using the MERN stack, with a clear separation between front
 
 Requires Node.js **20.19+ or 22.12+** (as required by the frontend's Vite 7 toolchain) and npm, a reachable MongoDB database (the backend uses `ATLASDB_URL`), and Cloudinary credentials for image uploads. Check `node --version` before installing dependencies; older Node.js releases can fail to run the frontend development server.
 
-1. Install dependencies separately in `wanderlust-backend/` and `wanderlust-frontend/` with `npm install`.
+1. Install dependencies separately in `wanderlust-backend/` and `wanderlust-frontend/` with `npm ci`. Each directory has a committed `package-lock.json`, so `npm ci` installs the exact locked dependency tree for a reproducible fresh checkout.
 2. Create `wanderlust-backend/.env` with your own credentials (do not commit it):
 
    ```dotenv
@@ -82,4 +82,3 @@ Requires Node.js **20.19+ or 22.12+** (as required by the frontend's Vite 7 tool
 The Vite development server proxies `/api` requests to `http://localhost:8080`. If you change the backend port, update the proxy target in `wanderlust-frontend/vite.config.js` too. The backend's `FRONTEND_URL` setting can add a deployed frontend origin to its CORS configuration.
 
 **Keep secrets private:** Store real database, session, and Cloudinary credentials only in your local environment or deployment secret manager; never add them to Git.
-
