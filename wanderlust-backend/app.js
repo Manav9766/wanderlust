@@ -32,6 +32,15 @@ const allowedOrigins = [
   "http://localhost:5173",
 ].filter(Boolean);
 
+const requiredEnv = ["ATLASDB_URL", "SESSION_SECRET"];
+const missingEnv = requiredEnv.filter((name) => !process.env[name]?.trim());
+
+if (missingEnv.length) {
+  throw new Error(
+    `Missing required environment variable(s): ${missingEnv.join(", ")}`
+  );
+}
+
 app.use(
   cors({
     origin: (origin, cb) => {
